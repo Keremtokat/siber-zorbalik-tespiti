@@ -1,0 +1,186 @@
+{
+  "project": "Sosyal Medya Mesajlarında Siber Zorbalık Tespit Sistemi",
+  "dataset": {
+    "name": "OffensEval-TR 2020 (Çöltekin, 2020)",
+    "url": "https://coltekin.github.io/offensive-turkish/",
+    "license": "CC-BY 2.0",
+    "train_size": 31747,
+    "test_size": 3528,
+    "duplicates_removed": 9,
+    "empty_removed": 0,
+    "off_ratio_train": 0.1931,
+    "off_ratio_test": 0.2029
+  },
+  "preprocessing": {
+    "turkish_lowercase": "I->ı, İ->i",
+    "url_token": "url",
+    "mention_token": "@user",
+    "negation_preserved": true
+  },
+  "vectorizer": {
+    "type": "TF-IDF",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 150000,
+    "sublinear_tf": true,
+    "vocabulary_size": 52317
+  },
+  "validation": {
+    "size": 4763,
+    "off_ratio": 0.1932,
+    "size_ratio": 0.15
+  },
+  "models": {
+    "naive_bayes": {
+      "display_name": "Naive Bayes",
+      "best_params": {
+        "alpha": 0.3
+      },
+      "validation": {
+        "threshold": 0.2,
+        "accuracy": 0.8205,
+        "off_precision": 0.534,
+        "off_recall": 0.5543,
+        "off_f1": 0.544,
+        "macro_f1": 0.7161,
+        "weighted_f1": 0.8218,
+        "confusion_matrix": [
+          [
+            3398,
+            445
+          ],
+          [
+            410,
+            510
+          ]
+        ],
+        "support": 4763,
+        "off_support": 920
+      },
+      "test": {
+        "accuracy": 0.8296,
+        "off_precision": 0.5832,
+        "off_recall": 0.5628,
+        "off_f1": 0.5729,
+        "macro_f1": 0.7332,
+        "weighted_f1": 0.8285,
+        "confusion_matrix": [
+          [
+            2524,
+            288
+          ],
+          [
+            313,
+            403
+          ]
+        ],
+        "support": 3528,
+        "off_support": 716
+      }
+    },
+    "logistic_regression": {
+      "display_name": "Lojistik Regresyon",
+      "best_params": {
+        "C": 8.0
+      },
+      "validation": {
+        "threshold": 0.53,
+        "accuracy": 0.8385,
+        "off_precision": 0.5875,
+        "off_recall": 0.5511,
+        "off_f1": 0.5687,
+        "macro_f1": 0.7347,
+        "weighted_f1": 0.8366,
+        "confusion_matrix": [
+          [
+            3487,
+            356
+          ],
+          [
+            413,
+            507
+          ]
+        ],
+        "support": 4763,
+        "off_support": 920
+      },
+      "test": {
+        "accuracy": 0.8277,
+        "off_precision": 0.5818,
+        "off_recall": 0.5363,
+        "off_f1": 0.5581,
+        "macro_f1": 0.7255,
+        "weighted_f1": 0.825,
+        "confusion_matrix": [
+          [
+            2536,
+            276
+          ],
+          [
+            332,
+            384
+          ]
+        ],
+        "support": 3528,
+        "off_support": 716
+      }
+    },
+    "linear_svc": {
+      "display_name": "Destek Vektör Makinesi (SVM)",
+      "best_params": {
+        "C": 0.25
+      },
+      "validation": {
+        "threshold": 0.33,
+        "accuracy": 0.8385,
+        "off_precision": 0.5891,
+        "off_recall": 0.5424,
+        "off_f1": 0.5648,
+        "macro_f1": 0.7328,
+        "weighted_f1": 0.836,
+        "confusion_matrix": [
+          [
+            3495,
+            348
+          ],
+          [
+            421,
+            499
+          ]
+        ],
+        "support": 4763,
+        "off_support": 920
+      },
+      "test": {
+        "accuracy": 0.8319,
+        "off_precision": 0.5965,
+        "off_recall": 0.5307,
+        "off_f1": 0.5617,
+        "macro_f1": 0.7289,
+        "weighted_f1": 0.8282,
+        "confusion_matrix": [
+          [
+            2555,
+            257
+          ],
+          [
+            336,
+            380
+          ]
+        ],
+        "support": 3528,
+        "off_support": 716
+      }
+    }
+  },
+  "selected_model": "logistic_regression",
+  "selected_display_name": "Lojistik Regresyon",
+  "selection_rule": "Doğrulama kümesi makro-F1 skoru (test kümesi seçimde kullanılmadı)",
+  "trained_at": "2026-12-07T04:57:59+00:00",
+  "sklearn_version": "1.8.0",
+  "python_version": "3.14.4",
+  "seed": 42
+}
